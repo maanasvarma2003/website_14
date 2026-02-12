@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 350 50% 99%;
+    --foreground: 350 30% 12%;
+    --card: 350 40% 97%;
+    --card-foreground: 350 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 30% 12%;
+    --primary: 350 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 60% 95%;
+    --secondary-foreground: 350 40% 25%;
+    --muted: 350 30% 93%;
+    --muted-foreground: 350 15% 45%;
+    --accent: 40 80% 55%;
+    --accent-foreground: 40 90% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 350 30% 90%;
+    --input: 350 30% 90%;
+    --ring: 350 80% 50%;
+    --radius: 1rem;
+    --midnight: 240 50% 5%;
+    --rose-glow: 350 80% 60%;
+    --gold: 40 80% 55%;
+    --blush: 350 100% 97%;
+    --sidebar-background: 350 50% 98%;
+    --sidebar-foreground: 350 30% 12%;
+    --sidebar-primary: 350 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 350 60% 95%;
+    --sidebar-accent-foreground: 350 40% 25%;
+    --sidebar-border: 350 30% 90%;
+    --sidebar-ring: 350 80% 50%;
+  }
+
+  .dark {
+    --background: 240 50% 5%;
+    --foreground: 350 30% 95%;
+    --card: 240 40% 8%;
+    --card-foreground: 350 30% 95%;
+    --popover: 240 40% 8%;
+    --popover-foreground: 350 30% 95%;
+    --primary: 350 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 30% 15%;
+    --secondary-foreground: 350 30% 95%;
+    --muted: 240 25% 18%;
+    --muted-foreground: 350 15% 65%;
+    --accent: 40 80% 55%;
+    --accent-foreground: 40 90% 95%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 25% 18%;
+    --input: 240 25% 18%;
+    --ring: 350 80% 60%;
+    --midnight: 240 50% 5%;
+    --rose-glow: 350 80% 60%;
+    --gold: 40 80% 55%;
+    --blush: 350 100% 10%;
+    --sidebar-background: 240 50% 5%;
+    --sidebar-foreground: 350 30% 95%;
+    --sidebar-primary: 350 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 25% 15%;
+    --sidebar-accent-foreground: 350 30% 95%;
+    --sidebar-border: 240 25% 18%;
+    --sidebar-ring: 350 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Use 100dvh for full-height on mobile */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--secondary));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Hide scrollbar on mobile for cleaner look */
+  @media (max-width: 640px) {
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: 0 8px 32px hsl(var(--primary) / 0.08);
+  }
+
+  .glass-strong {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid hsl(var(--primary) / 0.15);
+    box-shadow: 0 12px 40px hsl(var(--primary) / 0.12), inset 0 1px 0 hsl(var(--primary-foreground) / 0.1);
+  }
+
+  .glow-rose {
+    box-shadow: 0 0 30px hsl(var(--rose-glow) / 0.2), 0 0 60px hsl(var(--rose-glow) / 0.05);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 30px hsl(var(--gold) / 0.25);
+  }
+
+  .scene-dark {
+    background: hsl(var(--midnight));
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--rose-glow)), hsl(var(--gold)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-romantic {
+    background: linear-gradient(180deg, hsl(var(--blush)) 0%, hsl(var(--background)) 30%, hsl(var(--secondary)) 100%);
+  }
+
+  .bg-gradient-rose-soft {
+    background: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--blush)) 50%, hsl(var(--background)) 100%);
+  }
+
+  .room-card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .room-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px hsl(var(--primary) / 0.15), 0 0 20px hsl(var(--rose-glow) / 0.1);
+  }
+
+  /* Touch-friendly hover on mobile */
+  @media (hover: none) {
+    .room-card-hover:hover {
+      transform: none;
+    }
+    .room-card-hover:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .rose-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .rose-divider {
+      gap: 1rem;
+    }
+  }
+
+  .rose-divider::before,
+  .rose-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.3), transparent);
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.05), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+}
